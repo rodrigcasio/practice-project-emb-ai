@@ -28,4 +28,14 @@ This can be run within the python shell python3.11
 response formatted.
 { 'label': 'SENT_POSITIVE', 'score': 0.996954 }
 
+
+-- IF it is within a package eg. 'SentimentAnalysis/__init__.py, sentiment_analysis.py '
+Now that it is within a package we need to import it from the python shell like this:
+(>> from package_name.module_name import function_name)
+
+>> from SentimentAnalysis.sentiment_analysis import sentiment_analyzer
+>> sentiment_analyzer("I love this new technology")
+response formatted.
+{ 'label': 'SENT_POSITIVE', 'score': 0.996954 }
+
 """
