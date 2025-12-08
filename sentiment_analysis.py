@@ -2,20 +2,30 @@
 import requests, json
 
 def sentiment_analyzer(text_to_analyze):
-    url = "https://sn-watson-sentiment-bert.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/SentimentPredict"
-    header = { "grpc-metadata-mm-model-id": "sentiment_aggregated-bert-workflow_lang_multi_stock"}
+    url = "https://sn-watson-sentiment-bert.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/SentimentPredict"   # url of the sentiment analysis service
+    header = { "grpc-metadata-mm-model-id": "sentiment_aggregated-bert-workflow_lang_multi_stock"}                      # custom header specifying the model ID for the sentiment analysis service
     
-    myobject = { "raw_document": { "text": text_to_analyze } }
+    myobject = { "raw_document": { "text": text_to_analyze } }   # constructing the request payload in the expected format
 
-    response = requests.post(url, json = myobject, headers=header)
+    response = requests.post(url, json = myobject, headers=header)  # sending a POST request to the sentiment analysis API
     
-    formatted_response = json.loads(response.text)
-    print('response formated.')
+    formatted_response = json.loads(response.text)   # parsing the JSON response from the API
+    print('response formatted.')
 
-    label = formatted_response['documentSentiment']['label']
+    label = formatted_response['documentSentiment']['label'] # extracting the sentiment 'label' and 'score' from the formatted response
     score = formatted_response['documentSentiment']['score']
     
     filtered_response = { "label": label, "score": score }
     
-    return filtered_response
+    return filtered_response    # returning a dict containing sentiment analysis results of label and score
 
+# this only works within the Skils Network Lab to use the Watson NLP Library :(
+"""
+This can be run within the python shell python3.11
+
+>> from sentiment_analysis import sentiment_analyzer
+>> sentiment_analyzer("I love this new technology")
+response formatted.
+{ 'label': 'SENT_POSITIVE', 'score': 0.996954 }
+
+"""
