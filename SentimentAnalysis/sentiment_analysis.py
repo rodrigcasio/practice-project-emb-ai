@@ -34,8 +34,8 @@ Now that it is within a package we need to import it from the python shell like 
 (>> from package_name.module_name import function_name)
 
 >> from SentimentAnalysis.sentiment_analysis import sentiment_analyzer
->> sentiment_analyzer("I love this new technology")
+>> sentiment_analyzer("This is fun")
 response formatted.
-{ 'label': 'SENT_POSITIVE', 'score': 0.996954 }
+{ 'label': 'SENT_POSITIVE', 'score': 0.995189 }
 
 """
