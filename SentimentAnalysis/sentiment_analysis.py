@@ -12,8 +12,12 @@ def sentiment_analyzer(text_to_analyze):
     formatted_response = json.loads(response.text)   # parsing the JSON response from the API
     print('response formatted.')
 
-    label = formatted_response['documentSentiment']['label'] # extracting the sentiment 'label' and 'score' from the formatted response
-    score = formatted_response['documentSentiment']['score']
+    if response.status_code == 200:
+        label = formatted_response['documentSentiment']['label'] # extracting the sentiment 'label' and 'score' from the formatted response
+        score = formatted_response['documentSentiment']['score']
+    elif response.status_code == 500:
+        label = None
+        score = None
     
     filtered_response = { "label": label, "score": score }
     
