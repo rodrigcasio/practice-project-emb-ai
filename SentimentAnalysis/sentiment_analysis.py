@@ -1,10 +1,16 @@
-
+"""
+Creation of a sentiment analysis application using Watson NLP Library
+This only works within the Skills Network Lab for having access of Watson NLP Library
+"""
 import requests, json
 
 def sentiment_analyzer(text_to_analyze):
+    """
+    This function needs to send a POST request to the relevant model with the required
+    text and the model will send the appropriate response. Uses the Watson NLP BERT Sentiment Analysis function
+    """
     url = "https://sn-watson-sentiment-bert.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/SentimentPredict"   # url of the sentiment analysis service
     header = { "grpc-metadata-mm-model-id": "sentiment_aggregated-bert-workflow_lang_multi_stock"}                      # custom header specifying the model ID for the sentiment analysis service
-    
     myobject = { "raw_document": { "text": text_to_analyze } }   # constructing the request payload in the expected format
 
     response = requests.post(url, json = myobject, headers=header)  # sending a POST request to the sentiment analysis API
